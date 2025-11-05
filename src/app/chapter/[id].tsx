@@ -12,17 +12,17 @@ export default function ChapterDetailScreen() {
 
   if (!chapter) {
     return (
-      <View style={styles.container}>
+      <SafeAreaView style={styles.container}>
         <View style={styles.errorContainer}>
           <Text style={styles.errorText}>अध्याय भेटिएन</Text>
         </View>
-      </View>
+      </SafeAreaView>
     );
   }
 
   return (
-    <View style={styles.container}>
-      <ScrollView style={styles.scrollView}>
+    <SafeAreaView style={styles.container}>
+      <ScrollView style={styles.scrollView} contentContainerStyle={{paddingBottom: 20}} showsVerticalScrollIndicator={false}>
         <View style={styles.header}>
           <Text style={styles.chapterNumber}>अध्याय {chapter.id}</Text>
           <Text style={styles.chapterTitle}>{chapter.title}</Text>
@@ -41,7 +41,7 @@ export default function ChapterDetailScreen() {
           <Text style={styles.content}>{chapter.content}</Text>
         </View>
       </ScrollView>
-    </View>
+    </SafeAreaView>
   );
 }
 

@@ -5,6 +5,7 @@ import {
   StyleSheet,
   ScrollView,
   TouchableOpacity,
+  StatusBar,
 } from 'react-native';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import {Link} from 'expo-router';
@@ -13,17 +14,12 @@ import bookData from '../data/bookData';
 export default function HomeScreen() {
   return (
     <SafeAreaView style={styles.container}>
-      <View style={styles.header}>
-        <Text style={styles.bookTitle}>{bookData.title}</Text>
-        <Text style={styles.author}>लेखक: {bookData.author}</Text>
-      </View>
-
+      <StatusBar barStyle={'default'} />
       <ScrollView
         style={styles.scrollView}
         contentContainerStyle={{paddingBottom: 20}}
         showsVerticalScrollIndicator={false}>
         <Text style={styles.sectionTitle}>अध्यायहरू</Text>
-
         {bookData.chapters.map(chapter => (
           <Link key={chapter.id} href={`/chapter/${chapter.id}`} asChild>
             <TouchableOpacity style={styles.chapterCard}>
@@ -50,24 +46,6 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#f8f9fa',
-  },
-  header: {
-    backgroundColor: '#2E86AB',
-    padding: 20,
-    paddingTop: 40,
-  },
-  bookTitle: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    color: 'white',
-    textAlign: 'center',
-    marginBottom: 5,
-  },
-  author: {
-    fontSize: 16,
-    color: 'white',
-    textAlign: 'center',
-    opacity: 0.9,
   },
   scrollView: {
     flex: 1,

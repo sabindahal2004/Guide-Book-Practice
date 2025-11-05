@@ -1,9 +1,10 @@
-import { Stack } from 'expo-router';
-import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import {Stack} from 'expo-router';
+import {GestureHandlerRootView} from 'react-native-gesture-handler';
+import CustomHeader from '../components/CustomHeader';
 
 export default function RootLayout() {
   return (
-    <GestureHandlerRootView style={{ flex: 1 }}>
+    <GestureHandlerRootView style={{flex: 1}}>
       <Stack
         screenOptions={{
           headerStyle: {
@@ -12,21 +13,22 @@ export default function RootLayout() {
           headerTintColor: '#fff',
           headerTitleStyle: {
             fontWeight: 'bold',
+            fontSize: 18,
           },
-        }}
-      >
-        <Stack.Screen 
-          name="(drawer)" 
-          options={{ 
-            headerShown: false 
-          }} 
+        }}>
+        <Stack.Screen
+          name="(drawer)"
+          options={{
+            headerShown: false,
+          }}
         />
-        <Stack.Screen 
-          name="chapter/[id]" 
-          options={{ 
-            title: 'अध्याय विवरण',
-            headerBackTitle: 'फर्कनुहोस',
-          }} 
+        <Stack.Screen
+          name="chapter/[id]"
+          options={{
+            // headerBackTitle: 'फर्कनुहोस',
+            header: () => <CustomHeader title="अध्याय " />,
+            animation: 'slide_from_right',
+          }}
         />
       </Stack>
     </GestureHandlerRootView>

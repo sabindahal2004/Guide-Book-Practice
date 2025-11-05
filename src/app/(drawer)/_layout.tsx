@@ -12,6 +12,7 @@ export default function DrawerLayout() {
         headerTintColor: '#fff',
         headerTitleStyle: {
           fontWeight: 'bold',
+          fontSize: 18,
         },
         drawerStyle: {
           backgroundColor: '#f5f5f5',
